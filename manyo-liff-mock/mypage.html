@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>万葉倶楽部ミニアプリ（モック）| 会員証</title>
+<meta name="theme-color" content="#0b3168">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <a href="index.html" class="brand-logo">
+      <img class="brand-logo__img" src="https://www.manyo.co.jp/p2017/wp-content/uploads/pcheaderlogo.png" alt="万葉倶楽部">
+      <span class="brand-logo__badge">ミニアプリ</span>
+    </a>
+    <a href="mypage.html" class="app-header__avatar" data-header-avatar aria-label="マイページ">👤</a>
+  </header>
+
+  <main class="app-main">
+    <div class="page-block">
+      <div class="title-bar">
+        <span class="title-bar__text">
+          <img class="title-bar__ornament" src="https://www.manyo.co.jp/p2017/wp-content/uploads/toplistlogo-1.png" alt="">
+          会員証
+          <img class="title-bar__ornament" src="https://www.manyo.co.jp/p2017/wp-content/uploads/toplistlogo-1.png" alt="">
+        </span>
+      </div>
+    </div>
+
+    <!-- 未ログイン時 -->
+    <section id="login-section" class="login-card">
+      <div class="login-card__icon">🪪</div>
+      <h2>万葉プレミア倶楽部 会員証</h2>
+      <p>LINEでログインすると、会員証とQRコードがこの画面に表示されます。</p>
+
+      <button id="line-login-btn" class="btn" hidden>LINEでログインする</button>
+      <button id="demo-login-btn" class="btn btn--outline">デモ用プロフィールで表示する</button>
+
+      <p id="liff-context-note" class="login-card__note" hidden>
+        現在はLIFF（LINEアプリ内ブラウザ）以外からのアクセス、またはこのLIFF IDの設定がこのURLに紐づいていないため、LINEログインを利用できません。<br>
+        「デモ用プロフィールで表示する」ボタンで画面イメージを確認できます。実際の運用では、LINE Developersコンソールでこのページの公開URLをLIFFのエンドポイントURLに設定してください。
+      </p>
+    </section>
+
+    <!-- ログイン後（本番 or デモ） -->
+    <section id="member-card-section" class="member-card-wrap" hidden>
+      <div class="member-card">
+        <div class="member-card__brand">MANYO PREMIER CLUB</div>
+        <div class="member-card__row">
+          <div class="member-card__avatar" id="member-avatar">🙂</div>
+          <div>
+            <p class="member-card__name" id="member-name">-</p>
+            <span class="member-card__rank" id="member-rank">-</span>
+            <span class="demo-badge" id="demo-badge" hidden>デモ表示</span>
+          </div>
+        </div>
+        <div class="member-card__id">
+          <div class="member-card__id-label">MEMBER No.</div>
+          <div id="member-id">----</div>
+        </div>
+        <div class="member-card__join">ご登録日：2024/04/01（モック）</div>
+      </div>
+
+      <div class="qr-wrap">
+        <div class="qr-wrap__code" id="qr-code"></div>
+        <p class="qr-wrap__caption">施設フロントで本画面のQRコードをご提示ください。</p>
+      </div>
+
+      <div class="member-actions">
+        <a class="btn btn--accent" href="coupons.html">クーポン一覧を見る</a>
+        <button id="logout-btn" class="btn btn--ghost">ログアウト / デモ終了</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <a href="index.html" class="tabbar__item" data-page="index.html">
+      <span class="tabbar__icon">🏠</span><span>ホーム</span>
+    </a>
+    <a href="index.html#facility-section" class="tabbar__item" data-page="facility">
+      <span class="tabbar__icon">♨️</span><span>施設</span>
+    </a>
+    <a href="coupons.html" class="tabbar__item" data-page="coupons.html">
+      <span class="tabbar__icon">🎫</span><span>クーポン</span>
+    </a>
+    <a href="mypage.html" class="tabbar__item" data-page="mypage.html">
+      <span class="tabbar__icon">🪪</span><span>会員証</span>
+    </a>
+  </nav>
+
+</div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/liff-app.js"></script>
+<script src="js/main.js"></script>
+<script src="js/mypage.js"></script>
+</body>
+</html>

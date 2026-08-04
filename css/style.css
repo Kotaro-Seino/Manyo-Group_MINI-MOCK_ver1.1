@@ -396,12 +396,31 @@ img { max-width: 100%; display: block; }
   gap: 10px;
 }
 .facility-card {
+  display: block;
   background: var(--color-card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+.facility-card:active { transform: scale(0.98); }
+.facility-card__body { position: relative; }
+.facility-card__link-hint {
+  position: absolute;
+  top: -14px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(11, 49, 104, 0.35);
+}
+.facility-card__link-hint svg { width: 11px; height: 11px; stroke: #fff; fill: none; }
 .facility-card__photo {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -465,17 +484,39 @@ img { max-width: 100%; display: block; }
   z-index: 30;
 }
 .tabbar__item {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   font-size: 10px;
   color: var(--color-text-soft);
 }
-.tabbar__icon { font-size: 18px; }
+.tabbar__item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-gold);
+  transition: transform 0.2s ease;
+}
+.tabbar__item.is-active::before { transform: translateX(-50%) scaleX(1); }
+.tabbar__icon { display: flex; }
+.tabbar__icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  transition: transform 0.2s ease;
+}
 .tabbar__item.is-active { color: var(--color-navy); font-weight: 700; }
+.tabbar__item.is-active .tabbar__icon svg { transform: translateY(-1px) scale(1.05); }
 
 /* -------------------- login card (mypage) -------------------- */
 .login-card {

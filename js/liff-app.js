@@ -5,7 +5,7 @@
  * 初期化失敗時はデモモードへの導線を提供する。
  */
 window.ManyoLiff = (function () {
-  var LIFF_ID = "2010714580-DKP2vSDt";
+  var LIFF_ID = "2010964225-XCqG5Cu4";
 
   var state = {
     ready: false, // liff.init が成功したか

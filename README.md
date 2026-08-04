@@ -21,7 +21,7 @@ manyo-liff-mock/
 
 ## LIFF設定
 
-- LIFF ID: `2010714580-DKP2vSDt`（`js/liff-app.js` の `LIFF_ID` に設定済み）
+- LIFF ID: `2010964225-XCqG5Cu4`（LINE Mini Appチャンネル。`js/liff-app.js` の `LIFF_ID` に設定済み）
 - LIFF SDKは `https://static.line-scdn.net/liff/edge/2/sdk.js` をCDNから読み込みます。
 - 会員証ページ（`mypage.html`）で `liff.init` → `liff.isLoggedIn()` → `liff.getProfile()` を実行し、
   表示名・アイコン画像をもとに会員証とQRコード（[qrcode.js](https://github.com/davidshimjs/qrcodejs) をCDNから利用）を表示します。
@@ -30,10 +30,12 @@ manyo-liff-mock/
 
 ### LINE Developersコンソールでの設定
 
-1. 対象のLIFFアプリを開き、**エンドポイントURL** に、GitHub Pages公開後のURL
-   （例: `https://<ユーザー名>.github.io/<リポジトリ名>/`）を設定してください。
+1. 対象のLINE Mini Appチャンネル（LIFF ID: `2010964225-XCqG5Cu4`）を開き、**Mini AppのURL／エンドポイントURL** に、
+   GitHub Pages公開後のURL（`https://kotaro-seino.github.io/Manyo-Group_MINI-MOCK_ver1.1/`）を設定してください。
 2. スコープに `profile` が含まれていることを確認してください（`liff.getProfile()` に必要です）。
-3. 設定後、LINEアプリ内でLIFF URL（`https://liff.line.me/2010714580-DKP2vSDt`）を開くと、
+3. LINE Mini Appは通常のLIFFアプリと異なり、**チャンネルの公開審査（Publish）が完了するまで開発者以外は開けません**。
+   開発中は、LINE Developersコンソールでテスターとして自分のLINEアカウントを登録すると動作確認できます。
+4. 設定後、LINEアプリ内でミニアプリURL（`https://miniapp.line.me/2010964225-XCqG5Cu4`）を開くと、
    実際のLINEプロフィールでログインした会員証が表示されます。
 
 ## ローカルでの確認
